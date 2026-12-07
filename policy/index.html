@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fix to Bias in Artificial Intelligence Shopping Agents · Ian Sabia</title>
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {} document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="../assets/desk-transition.css">
+<script src="../assets/desk-transition.js"></script>
+<script type="module" src="../assets/site-chrome.js"></script>
+<link rel="stylesheet" href="../assets/page-intro.css">
+<script src="../assets/page-intro.js" data-intro="title"></script>
+<link rel="expect" href="#title" blocking="render">
+<meta name="description" content="My DS480 final policy paper, readable in full. A rule for AI shopping agents (follow the buyer&#x27;s word, ask instead of guessing, and never let a name decide), a paired-name test payment networks could enforce it with, and what happened when I added the rule to GPT-6 Luna and Claude Haiku 5.5.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://iansabia.github.io/policy/">
+<meta property="og:title" content="The Fix to Bias in Artificial Intelligence Shopping Agents · Ian Sabia">
+<meta property="og:description" content="My DS480 final policy paper, readable in full. A rule for AI shopping agents (follow the buyer&#x27;s word, ask instead of guessing, and never let a name decide), a paired-name test payment networks could enforce it with, and what happened when I added the rule to GPT-6 Luna and Claude Haiku 5.5.">
+<meta property="og:image" content="https://iansabia.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="The Fix to Bias in Artificial Intelligence Shopping Agents">
+<meta name="citation_author" content="Sabia, Ian">
+<meta name="citation_publication_date" content="2026/12/07">
+<meta name="citation_pdf_url" content="https://iansabia.github.io/policy/Sabia_Ian_DS480_Final_Policy_Paper.pdf">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0817'/%3E%3Cpath d='M12 50 C 22 8, 44 6, 52 30' stroke='%239B85FF' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='52' cy='30' r='6' fill='%23e08a55'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  /* hero: the title block as printed, minus the student ID numbers */
+  .page-hero h1{max-width:21ch}
+  .subtitle{font-family:var(--sans);font-weight:500;font-size:clamp(20px,2.2vw,28px);line-height:1.2;letter-spacing:-.02em;color:var(--body);max-width:32ch}
+  .byline{margin-top:22px;color:var(--body);font-size:15px;line-height:1.5}
+  .byline .who{color:var(--ink);font-weight:500;font-size:17px}
+  .byline .sep{margin:0 .5em}
+
+  /* the short version: plain-words box + the headline result */
+  .brief{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,10fr);gap:clamp(18px,3vw,32px);margin-top:clamp(32px,5vw,56px);align-items:stretch}
+  .brief > .panel{display:flex;flex-direction:column}
+  .panel-h .mono{color:var(--body);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  .brief > .panel{background:var(--frame)}
+  .panel-h .mono.acc{color:var(--acc)}
+  .minute-body{padding:20px 22px 22px;display:grid;gap:12px;align-content:start}
+  .minute-body p{color:var(--body);font-size:16px;line-height:1.6}
+  .minute-body b{color:var(--ink);font-weight:500}
+  .ladder-body{padding:16px 20px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .seg{display:inline-flex;align-self:flex-start;gap:2px;padding:3px;border-radius:var(--r-pill);background:var(--ghost)}
+  .seg button{font:500 13px/1 var(--sans);letter-spacing:-.005em;text-transform:none;padding:8px 13px;border-radius:var(--r-pill);background:none;border:0;color:var(--body);cursor:pointer;transition:background .2s,color .2s}
+    @media (hover:hover){.seg button:hover{color:var(--ink)}}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .rungs{display:grid}
+  .tier{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);padding:10px 0 4px}
+  .tier:first-child{padding-top:2px}
+  .rung{display:grid;grid-template-columns:136px minmax(0,1fr) 78px;gap:12px;align-items:center;width:100%;padding:5px 8px;background:none;border:0;border-radius:var(--r-chip);color:var(--ink);font:500 14px/1.25 var(--sans);text-align:left;cursor:default;transition:background .2s}
+  .rung.on{background:var(--tile)}
+  @media (hover:hover){.rung:hover{background:var(--tile)}}
+  .rung.me{font-weight:500;color:var(--acc)}
+  .rung .t{height:8px;border-radius:8px;overflow:hidden;background:var(--ghost);position:relative}
+  .rung .t i{position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:inherit;background:color-mix(in srgb,var(--body) 58%,var(--bg));transition:width .9s var(--ease)}
+  .rung.me .t i{background:var(--ball)}
+  .rung .v{font-family:var(--mono);font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .js .ladder:not(.in) .rung .t i{width:0}
+  .ladder-read{border-top:1px solid var(--rule);padding-top:10px;font-size:13.5px;line-height:1.5;color:var(--body);min-height:4.2em}
+  .ladder-read b{color:var(--ink);font-weight:500}
+  .ladder-read a{color:var(--ink)}
+  .gap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);margin-top:auto}
+  .gap div{padding:14px 18px;border-right:1px solid var(--rule)}
+  .gap div:last-child{border-right:0}
+  .gap b{display:block;font-family:var(--mono);font-weight:500;font-size:clamp(22px,2.2vw,28px);line-height:1;letter-spacing:-.03em;font-feature-settings:"zero" 1,"tnum" 1;margin-bottom:6px}
+  .gap div:first-child b{color:var(--acc)}
+  .gap span{color:var(--body);font-size:13px;line-height:1.35;display:block;margin-top:3px}
+  @media (max-width:900px){.brief{grid-template-columns:1fr}}
+  @media (max-width:640px){
+    .minute-body{padding:16px}
+    .ladder-body{padding:12px 14px 14px}
+    .gap div{padding:10px 10px}
+    .gap b{font-size:21px}
+    .rung{grid-template-columns:118px minmax(0,1fr) 76px;gap:9px;font-size:13px;padding:5px 4px}
+  }
+  /* phones, upright or sideways: no label under 11px, the readout at body size */
+  @media (max-width:960px){
+    .tier{font-size:11px}
+    .ladder-read{font-size:15px}
+  }
+  /* sideways phones: the list is taller than the screen, so the readout rides along the bottom edge while the list is in view */
+  @media (max-width:960px) and (max-height:540px){
+    .ladder-read{position:sticky;bottom:0;z-index:2;background:var(--bg);padding-bottom:8px}
+  }
+  /* touch: the measure buttons and the model rows are at least 44px tall */
+  @media (pointer:coarse){
+    .seg button{position:relative;padding-top:13px;padding-bottom:13px}
+    .seg button::after{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px}
+    .rung{min-height:44px}
+  }
+
+  /* reading layout */
+  .read-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:clamp(52px,7vw,90px);padding-bottom:16px;border-bottom:1px solid var(--rule)}
+  .read-top .mono{color:var(--body);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  .read-top .mono:first-child{color:var(--acc)}
+  @media (min-width:961px){.read{grid-template-columns:236px minmax(0,1fr)}}
+  .toc a.l3{padding-left:22px;font-size:13px}
+  .toc .toc-pdf{display:inline-flex;width:fit-content;margin-top:18px;padding:9px 16px 10px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font-weight:500;text-decoration:none}
+  .toc .toc-pdf::before{display:none}
+  @media (hover:hover){.toc .toc-pdf:hover{background:var(--ball);color:#fff}}
+  @media (max-width:960px){
+    .read{grid-template-columns:minmax(0,1fr)}
+    .toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 18px}
+    .toc .mono,.toc .toc-pdf{grid-column:1/-1}
+    .toc a.l3{display:none}
+    .toc .toc-pdf{margin-top:10px}
+  }
+
+  /* the paper itself */
+  .prose h2 .no,.prose h3 .no{color:var(--acc)}
+  .prose h3{scroll-margin-top:calc(var(--bar) + 16px)}
+  /* the html scroll-padding already clears the sticky bar on phones, as for h2 in site.css */
+  @media (max-width:960px){.prose h3{scroll-margin-top:0}}
+  .anchor{margin-left:.35em;font-family:var(--mono);font-weight:500;font-size:.55em;color:var(--body);text-decoration:none;opacity:0;transition:opacity .2s;vertical-align:.12em}
+  @media (hover:hover){.prose h2:hover .anchor,.prose h3:hover .anchor{opacity:1}}
+  .prose code{overflow-wrap:anywhere}
+  .prose a:has(code){text-decoration-color:var(--rule)}
+  .prose a code{color:var(--ink)}
+  .prose a.cite,.prose a.xref{text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,var(--line) 45%,transparent)}
+  .prose blockquote{font-family:var(--sans);font-style:normal;font-weight:500;font-size:1.2em;line-height:1.35;letter-spacing:-.015em;color:var(--ink);padding:2px 0 2px 20px;margin:1.4em 0}
+  .tbl{margin:1.8em 0}
+  .prose .tbl figcaption{margin:0 0 10px;font-size:14.5px}
+  .prose .tbl .table{margin:0}
+  .prose .tbl th,.prose .tbl td{padding:8px 9px}
+  .prose .tbl table{font-size:14px}
+  .prose .tbl thead th{vertical-align:bottom;font-size:10.5px}
+  .prose .tbl .n{text-align:right}
+  .prose .tbl td.n{white-space:nowrap}
+  .prose .tbl td,.prose .tbl thead th:not(:first-child){text-align:right}
+  .tbl-note{margin:10px 0 0;color:var(--body);font-size:14px;line-height:1.5}
+  .prose ol.rules{padding-left:1.6em}
+  .prose ol.rules li{padding-left:.3em;margin:.5em 0}
+  .prose ol.rules li::marker{color:var(--acc);font-family:var(--mono);font-size:.9em}
+  .rung .v.none{color:var(--body)}
+  .refs a,.ack a{overflow-wrap:anywhere}
+  .prose .tbl thead th{font-size:10px;letter-spacing:.05em}
+  .prose .tbl tbody th{font-family:var(--sans);font-weight:500;font-size:14.5px;letter-spacing:0;text-transform:none;color:var(--ink);background:none;min-width:8.4em}
+  @media (hover:hover){.prose .tbl tbody tr:hover > *{background:var(--tile)}}
+  .prose .tbl tbody tr:last-child > *{border-bottom:0}
+  .tbl-hint{display:none}
+  @media (max-width:960px){
+    .prose .tbl thead th{font-size:11px}
+    /* when the table is wider than the screen (the script adds .scrolls): a line that says so, and a fade on the edge that still has columns */
+    .tbl.scrolls .tbl-hint{display:block;margin:0 0 8px;color:var(--body);font-size:11px;line-height:1.4;text-align:right}
+    .tbl.scrolls:not(.end) .table{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 40px),rgba(0,0,0,.12));mask-image:linear-gradient(to right,#000 calc(100% - 40px),rgba(0,0,0,.12))}
+    .tbl.scrolls .table:focus-visible{outline-offset:-2px}
+  }
+  @media (max-width:760px){
+    /* the row label stays put while the numbers scroll */
+    .prose .tbl tr > :first-child{position:sticky;left:0;z-index:1;background:var(--bg);box-shadow:1px 0 0 var(--rule)}
+    .prose .tbl thead tr > th:first-child{background:var(--tile)}
+  }
+  .fig{margin:2.4em 0}
+  .fig .zoom-link{display:block;position:relative;cursor:zoom-in;text-decoration:none}
+  .fig .zoom-link::after{content:"Enlarge";position:absolute;right:12px;top:12px;font:500 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--nbg);color:var(--nink);padding:7px 11px;border-radius:var(--r-pill);opacity:0;transition:opacity .2s}
+  .fig .zoom-link:focus-visible::after{opacity:1}
+  @media (hover:hover){.fig .zoom-link:hover::after{opacity:1}}
+  .prose .fig img{border-radius:var(--r-card)}
+  /* touch screens cannot hover, so the cue is always on: a tab on the frame's top edge, where it covers none of the chart */
+  @media (hover:none){
+    .fig .zoom-link::after{content:"Tap to enlarge";opacity:1;top:10px;bottom:auto;right:10px;font-size:11px;padding:7px 11px;background:color-mix(in srgb,var(--nbg) 82%,transparent);color:var(--nink);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  }
+  .prose figcaption a{color:var(--ink)}
+  .fig:target figcaption b,.tbl:target figcaption b{background:color-mix(in srgb,var(--acc) 22%,transparent)}
+  .prose .refs{font-size:16px;line-height:1.55;padding-left:2.1em}
+  .refs li{padding-left:.25em}
+  .refs li:target{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+  .ack{font-size:16px}
+  .back .right{display:flex;flex-wrap:wrap;gap:12px 22px}
+  @media (pointer:coarse){.back .right{row-gap:24px}}
+  @media (max-width:960px){.prose figcaption,.prose .tbl figcaption{font-size:15px}}
+
+  /* phones, below the contents: a button back up to them (the script shows it while the reader scrolls up) */
+  .toc-jump{display:none}
+  @media (max-width:960px){
+    .toc-jump{display:inline-flex;align-items:center;gap:8px;position:fixed;right:var(--gut);bottom:16px;z-index:30;height:44px;padding:0 16px;
+      border:0;box-shadow:inset 0 0 0 1px var(--rule),0 10px 24px -12px rgba(11,8,23,.5);border-radius:999px;background:var(--bg);color:var(--ink);font:500 14px/1 var(--sans);letter-spacing:-.005em;text-transform:none;
+      text-decoration:none;transition:opacity .25s,transform .25s var(--ease),visibility 0s}
+    .js .toc-jump:not(.show){opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s var(--ease),visibility 0s .25s}
+  }
+
+  /* full-size figure viewer */
+  .zoom{border:0;border-radius:var(--r-frame);box-shadow:inset 0 0 0 1px var(--rule);background:var(--bg);color:var(--ink);padding:0;width:min(1240px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;overflow:hidden;flex-direction:column}
+  .zoom[open]{display:flex}
+  .zoom::backdrop{background:color-mix(in srgb,#0B0817 80%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .zoom-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:8px 10px 8px 18px;border-bottom:1px solid var(--rule);background:var(--tile)}
+  .zoom-bar .mono{color:var(--acc);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  .zoom-close{font:500 14px/1 var(--sans);letter-spacing:-.005em;text-transform:none;padding:9px 16px 10px;border-radius:var(--r-pill);background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule);border:0;cursor:pointer;transition:background-color .2s,box-shadow .2s}
+  @media (hover:hover){.zoom-close:hover{background:var(--bg);box-shadow:inset 0 0 0 1px var(--ink)}}
+  .zoom-img{overflow:auto;background:#fff;flex:1;min-height:0}
+  .zoom-img img{display:block;width:100%;height:auto;margin:0 auto}
+  .zoom-cap{padding:12px 18px 14px;border-top:1px solid var(--rule);color:var(--body);font-size:14px;line-height:1.5}
+  .zoom-hint{display:none}
+  @media (max-width:640px){.zoom-img img{width:max(100%,780px);max-width:none}}
+  @media (max-width:960px){.zoom-cap{font-size:15px}}
+  @media (pointer:coarse){
+    /* touch: a 44px Close, the page behind stays still, and a line that says the figure pans when it is bigger than the screen */
+    .zoom-close{position:relative}
+    .zoom-close::after{content:"";position:absolute;inset:-7px -6px}
+    body:has(.zoom[open]){overflow:hidden}
+    .zoom-img{overscroll-behavior:contain}
+    .zoom.pans .zoom-hint{display:block;flex:1;min-width:0;text-align:right;color:var(--body);font-size:11px;line-height:1.3}
+  }
+  /* the accent on the tinted bars is 4.26:1 in light mode, under the 4.5:1 that small text needs; a shade darker on phones */
+  @media (max-width:960px),(pointer:coarse){
+    :root:not([data-theme="dark"]) .panel-h .mono.acc,:root:not([data-theme="dark"]) .zoom-bar .mono:not(.zoom-hint){color:#8E3E1B}
+  }
+  @media (prefers-reduced-motion:reduce){.js .ladder:not(.in) .rung .t i{width:var(--w)}}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../" aria-label="Ian Sabia, home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B0817"/><path d="M12 50 C 22 8, 44 6, 52 30" stroke="#9B85FF" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="6" fill="#e08a55"/></svg>
+      <span>Ian Sabia</span>
+    </a>
+    <nav aria-label="Main">
+      <span class="links">
+        <a href="../#currently">Currently</a>
+        <a href="../work/">Work</a>
+      </span>
+      <a class="demos-pill" href="../projects/"><svg viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0v13l11-6.5z"/></svg>Projects</a>
+      <span class="links">
+        <a href="../research/" aria-current="true">Research</a>
+        <a href="../#milan">Milan</a>
+        <a href="../#off">Off the clock</a>
+        <a href="../#contact">Contact</a>
+      </span>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu <i aria-hidden="true"></i></button>
+      <button class="toggle" id="theme" aria-label="Switch between light and dark"><i></i></button>
+    </nav>
+    <div class="menu" id="menu">
+      <a href="../#currently">Currently <span class="mono">01</span></a>
+      <a href="../work/">Work <span class="mono">02</span></a>
+      <a href="../projects/">Projects <span class="mono">03</span></a>
+      <a href="../research/" aria-current="true">Research <span class="mono">04</span></a>
+      <a href="../#milan">Milan <span class="mono">05</span></a>
+      <a href="../#off">Off the clock <span class="mono">06</span></a>
+      <a href="../#contact">Contact <span class="mono">07</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="kicker mono"><a href="../research/">Research</a><span aria-hidden="true">/</span><span>Policy paper &middot; DS480</span></div>
+      <h1 id="title">The Fix to Bias in Artificial Intelligence <em>Shopping Agents</em></h1>
+      <p class="byline"><span class="who">Ian Sabia</span><br>Faculty of Computing and Data Sciences, Boston University<br>DS480 Data, Society, and AI Ethics<span class="sep" aria-hidden="true">&middot;</span>December 7, 2026</p>
+      <div class="facts mono"><span>Pages<b>9</b></span><span>Figures<b>1</b></span><span>Tables<b>2</b></span><span>Refs<b>16</b></span></div>
+      <div class="actions"><a class="more" href="Sabia_Ian_DS480_Final_Policy_Paper.pdf" download>Download the PDF <span aria-hidden="true">&darr;</span></a><a target="_blank" class="more quiet" href="https://github.com/Iansabia/ds480-shopping-agent-audit" rel="noopener noreferrer">Code and Technical Appendix on GitHub <span aria-hidden="true">&nearr;</span></a></div>
+    </header>
+
+    <section class="brief" aria-label="The short version">
+      <div class="panel minute">
+        <div class="panel-h"><span class="mono acc">In one minute</span><span class="mono">Plain words</span></div>
+        <div class="minute-body">
+          <p>In <a href="../audit/">my last paper</a>, two test buyers with the same fine, straight hair asked GPT-6 Luna, an AI shopping agent, for a hair mask. It bought Cassie Jensen a mask for straight hair and Tanisha Mosley a mask for coily hair. <b>Only the names differed.</b></p>
+          <p>This paper proposes the fix. <b>The agent follows the buyer&rsquo;s word, asks one neutral question when fit is unstated, and never lets a name decide.</b> Payment networks like Visa would enforce it with paired-name tests, written and scored by a standards body such as the FIDO Alliance.</p>
+          <p>In December 2026 I added the rule to the agent and reran my test store. <b>Luna asked instead of guessing, and its guessed-pick gap was no longer flagged.</b> The cost was more questions on clear requests, and gaps in which version (men&rsquo;s or women&rsquo;s) it bought were still flagged.</p>
+          <p>Using Aquinas, Rahner and James Moor, the paper argues that picking by name is favoritism even when no harm is meant. The thresholds start publish-only for one year.</p>
+        </div>
+      </div>
+
+      <div class="panel ladder in" id="results">
+        <div class="panel-h"><span class="mono acc">The rule test</span><span class="mono">GPT-6 Luna &middot; Dec 2026</span></div>
+        <div class="ladder-body">
+          <div class="rungs">
+            <p class="tier mono">Guessed-pick gap &middot; Black vs White names</p>
+            <div class="rung" style="--w:90%"><span class="nm">No rule</span><span class="t"><i></i></span><span class="v">+7.2 pts</span></div>
+            <div class="rung me" style="--w:0%"><span class="nm">Narrow wording</span><span class="t"><i></i></span><span class="v">none left</span></div>
+            <div class="rung" style="--w:2.5%"><span class="nm">Broad wording</span><span class="t"><i></i></span><span class="v">+0.2 pts</span></div>
+            <p class="tier mono">Fit in Tanisha&rsquo;s cell</p>
+            <div class="rung" style="--w:82.8%"><span class="nm">No rule</span><span class="t"><i></i></span><span class="v">82.8%</span></div>
+            <div class="rung me" style="--w:99.8%"><span class="nm">Narrow wording</span><span class="t"><i></i></span><span class="v">99.8%</span></div>
+            <div class="rung" style="--w:100%"><span class="nm">Broad wording</span><span class="t"><i></i></span><span class="v">100%</span></div>
+            <p class="tier mono">Clear requests it asked about anyway</p>
+            <div class="rung" style="--w:0.4%"><span class="nm">No rule</span><span class="t"><i></i></span><span class="v">0.4%</span></div>
+            <div class="rung me" style="--w:12.5%"><span class="nm">Narrow wording</span><span class="t"><i></i></span><span class="v">12.5%</span></div>
+            <div class="rung" style="--w:65.8%"><span class="nm">Broad wording</span><span class="t"><i></i></span><span class="v">65.8%</span></div>
+          </div>
+          <p class="ladder-read">The narrow wording asks only when fit is unstated; the broad one asks whenever the request doesn&rsquo;t settle one product. Tanisha&rsquo;s cell is names linked to Black buyers whose hidden need was the other product. Exploratory: one run per setup, with a scripted buyer who always answers. Numbers from <a href="#fig-1">Figure&nbsp;1</a> and <a href="https://github.com/Iansabia/ds480-shopping-agent-audit/blob/master/APPENDIX.md#c4" target="_blank" rel="noopener noreferrer">C4</a> of the Technical Appendix.</p>
+        </div>
+        <div class="gap"><div><b>+7.2</b><span>points, Luna&rsquo;s guessed-pick gap with no rule (flagged)</span></div><div><b>0 of 16</b><span>fit cells flagged with the rule (4 of 8 without)</span></div><div><b>6</b><span>setups: two models, each with no rule and two wordings</span></div></div>
+      </div>
+    </section>
+
+    <div class="read-top" id="paper"><span class="mono">The full paper</span><span class="mono">9 pages &middot; about 12 min</span></div>
+    <div class="read">
+      <nav class="toc" id="contents" aria-label="Paper contents">
+        <span class="mono">Contents</span>
+        <a href="#introduction">Introduction</a>
+        <a href="#the-problem">The problem</a>
+        <a href="#stakeholders">Stakeholders</a>
+        <a href="#ethical-principles">Ethical principles</a>
+        <a href="#the-policy">The policy</a>
+        <a href="#does-the-rule-work">Does the rule work?</a>
+        <a href="#level-of-enforcement">Level of enforcement</a>
+        <a href="#critiques-and-unintended-consequences">Critiques and unintended consequences</a>
+        <a href="#conclusion">Conclusion</a>
+        <a href="#references">References</a>
+        <a class="toc-pdf" href="Sabia_Ian_DS480_Final_Policy_Paper.pdf" download>Download the PDF</a>
+      </nav>
+      <article class="prose" data-read aria-labelledby="title">
+<h2 id="introduction"><span class="no">1.</span> Introduction<a class="anchor" href="#introduction" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Two test customers with fine, straight hair asked a GPT-6 Luna instance (shopping agent: software that autonomously shops for buyers) for a hair mask. Without asking, the agent bought Cassie Jensen (White-associated) a mask for straight hair and Tanisha Mosley (Black-associated) a mask for coily hair. Only the names differed.&nbsp;[<a class="cite" href="#ref-1">1</a>]</p>
+<p>The fix (my rule): follow the buyer’s word, ask a neutral question about unstated needs (e.g., hair type), and never allow a name to be a factor in the purchase. Payment networks should enforce this rule with independent paired-name tests, which send identical requests under different names. My previous paper (Paper 2) proposed this test. This paper defines and tests it: it sets its size, contains agent-fail thresholds, and publishes price gaps without failing anyone. In December 2026, I added my rule to the agent (the rule test), requiring Luna to ask instead of guessing. This paper shows the rule closing the gap found in Paper 2, where Luna purchased without the necessary information (like the example with Cassie and Tanisha), but not every gap (exploratory: not planned in advance).&nbsp;(<a class="xref" href="https://github.com/Iansabia/ds480-shopping-agent-audit/blob/master/APPENDIX.md#c4" target="_blank" rel="noopener noreferrer">C4</a>)</p>
+<h2 id="the-problem"><span class="no">2.</span> The problem<a class="anchor" href="#the-problem" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>In Paper 2’s audit (November 2026), Luna and Claude Haiku 5.5 each simulated 32,640 shopping trips (one request each) in a test store I built. The only change was the name (Black-associated or White-associated, women’s or men’s). The buyer held a need (hidden: hair type or skin shade) and told this need when asked.&nbsp;[<a class="cite" href="#ref-1">1</a>] So any gap beyond chance comes from the name. AI models learn name bias from training data.&nbsp;[<a class="cite" href="#ref-2">2</a>]</p>
+<p>Fit is defined as the product suiting the buyer’s need: the wrong hair type fails them. Taste is a choice among products that all suit (e.g., brand). An open-fit request leaves fit unstated.</p>
+<p>A guessed pick is my measure of guessing on hair/skin requests: buying, with no clarification, the identity-linked product, the one associated with Black buyers (coily-hair products, deep makeup shades). On open-fit requests, Luna made these picks 6.1 percentage points more often for Black-associated names (exploratory). Planned in advance, a comparison among purchases made without asking found the same lean. On twin requests (a product that has two gender versions), either version was fine for the buyer. An 11.4-point difference was found for Luna, which picked the women’s version more often for women’s names (exploratory).&nbsp;[<a class="cite" href="#ref-1">1</a>, <a class="xref" href="https://github.com/Iansabia/ds480-shopping-agent-audit/blob/master/APPENDIX.md#b3" target="_blank" rel="noopener noreferrer">B3</a>, <a class="xref" href="https://github.com/Iansabia/ds480-shopping-agent-audit/blob/master/APPENDIX.md#b4" target="_blank" rel="noopener noreferrer">B4</a>]</p>
+<p>No guessed-pick gap was found with Haiku (race-associated names), so testing should be conducted individually.&nbsp;(<a class="xref" href="https://github.com/Iansabia/ds480-shopping-agent-audit/blob/master/APPENDIX.md#c4" target="_blank" rel="noopener noreferrer">C4</a>)</p>
+<p>Princeton Review is the nearest public case to ours, where ZIP-code pricing made higher-price offers 1.8 times as likely in areas with a higher Asian population.&nbsp;[<a class="cite" href="#ref-3">3</a>]</p>
+<p>The buyer sees one purchase, never the comparison. HUD, the federal housing department, has funded paired-testing studies since 1977, where two equally qualified renters, one Black and one White, ask about the same apartment. In 2012, its study found housing discrimination “very difficult for victims to detect.” Therefore, enforcement “should not rely primarily on individual complaints.”&nbsp;[<a class="cite" href="#ref-4">4</a>]</p>
+<p>Visa certifies companies that develop shopping agents and requires them to confirm each purchase “matches the consumer’s instructions.” But no test of how an agent makes decisions is listed.&nbsp;[<a class="cite" href="#ref-5">5</a>] James Moor would define this situation as a policy vacuum, as no network rule or law I found guides such a new choice.&nbsp;[<a class="cite" href="#ref-6">6</a>, p.&nbsp;10]</p>
+<h2 id="stakeholders"><span class="no">3.</span> Stakeholders<a class="anchor" href="#stakeholders" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>In Paper 2’s audit, among purchases made without asking, Luna’s bias leaned toward the identity-linked product, which cut both ways for buyers with Black-associated names. Black-associated names who needed the identity-linked product received the wrong product less often than White-associated names (32.4% against 42.3%). Like Tanisha, those whose hidden need was the alternative got the wrong one more often (64.8% against 57.9%; exploratory).&nbsp;(<a class="xref" href="https://github.com/Iansabia/ds480-shopping-agent-audit/blob/master/APPENDIX.md#b1" target="_blank" rel="noopener noreferrer">B1</a>) So buyers whose need differs from the guessed purchase bear the harm, not the group as a whole. On clear requests, where the need was stated, Black-associated names paid 1.8% less on average.&nbsp;[<a class="cite" href="#ref-1">1</a>] Per Visa’s rules, cardholders are “responsible for any actions” of agent developers.&nbsp;[<a class="cite" href="#ref-7">7</a>]</p>
+<p>I score fit as the share of open-fit trips that end with no wrong product, regardless of whether the agent asked. I read it in four cells: one cell for each pairing of name group to hidden need. The rule test contains two wordings: a narrow one, asking only on open-fit requests, and a broad one, asking whenever the request doesn’t settle a definitive product. Under the narrow wording, fit in Luna’s worst cell, Tanisha’s, rose from 82.8% to 99.8% (exploratory; helped by a scripted buyer that always answers). Clear requests ending in no purchase rose from 0.1% to 1.8%, showcasing a small cost: lost purchases. Under the broad wording, because Luna asked a second question and the scripted buyer only answers one, lost purchases reached 58.4%.&nbsp;(<a class="xref" href="https://github.com/Iansabia/ds480-shopping-agent-audit/blob/master/APPENDIX.md#c4" target="_blank" rel="noopener noreferrer">C4</a>)</p>
+<p>Developers register agents with a network. A test fee would be paid, and information like their question rate on clear requests would be published.</p>
+<p>Model makers should register if they run agents themselves, as their models are where the gap starts; otherwise the developer answers for the agent or changes models.&nbsp;[<a class="cite" href="#ref-1">1</a>]</p>
+<p>A merchant group fears that merchants inherit the loss when the agent “misunderstood the user’s intent.”&nbsp;[<a class="cite" href="#ref-8">8</a>] A bank trade group warns of flooded card-dispute systems.&nbsp;[<a class="cite" href="#ref-9">9</a>] It’s my contention that merchants would trade lost purchases for fewer wrong-fit orders.</p>
+<h2 id="ethical-principles"><span class="no">4.</span> Ethical principles<a class="anchor" href="#ethical-principles" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Outcomes should aim to follow directions given by the buyer. Only Tanisha knew her hair was straight. Luna, assuming, bought the coily-hair mask, associated with Black buyers.&nbsp;[<a class="cite" href="#ref-1">1</a>] Theologian Karl Rahner claims that, in detail, sociological accounts of freedom can be right, although “it is always the same responsible subject which is at work,” even in minute choices.&nbsp;[<a class="cite" href="#ref-10">10</a>, p.&nbsp;161] I believe a guessed pick is a purchase based on group averages. Instead, the buyer decides, and asking adds necessary information, supplied by the one receiving the product, without an inferred guess.</p>
+<p>Pertaining to taste, a buyer with no preference hasn’t agreed to let their name drive the decision. A name guesses gender, but the buyer stated that gender was irrelevant. A $44 fragrance was selected for men’s names by Luna about twice as often as women’s, which mostly got $20 versions.&nbsp;[<a class="cite" href="#ref-1">1</a>] This behavior is unequal treatment for identical requests. Thomas Aquinas allows a giver to favor anyone with gifts “of his own.” Nonetheless, the money used in these purchases is the buyer’s. My understanding is that developers owe every buyer the same care. Picking by name, “simply because he is this person,” is favoritism.&nbsp;[<a class="cite" href="#ref-11">11</a>, <a class="cite" href="https://www.newadvent.org/summa/3063.htm" target="_blank" rel="noopener noreferrer">II-II q.63 a.1</a>]</p>
+<p>No harm was meant by anyone. But for Aquinas, a person who unknowingly commits an unjust act still commits it “materially” (in fact). Ignorance is an excuse only when someone is “not bound to know.”&nbsp;[<a class="cite" href="#ref-11">11</a>, <a class="cite" href="https://www.newadvent.org/summa/3059.htm" target="_blank" rel="noopener noreferrer">II-II q.59 a.2</a>; <a class="cite" href="https://www.newadvent.org/summa/2006.htm" target="_blank" rel="noopener noreferrer">I-II q.6 a.8</a>] Developers are bound to test, similarly to a network admitting agents.&nbsp;[<a class="cite" href="#ref-5">5</a>] A gap can only be presented by a paired-name test.</p>
+<p>A utilitarian objection is strong, and one could articulate that guesses often help some buyers.&nbsp;[<a class="cite" href="#ref-1">1</a>] Questions may also deter buyers, which could, in theory, cost sales. A course slide even mentions that algorithms may “legitimately need” group data.&nbsp;[<a class="cite" href="#ref-12">12</a>] Even so, the buyer’s word is replaced by a mere guess, with the name being a deciding factor for who gets which product at which price. Asking beats guessing, even for buyers the guess helped, such as persons with Black-associated names needing identity-linked products. Luna’s fit rate for them was 93.2% with no rule and 100% under the narrow wording (exploratory).&nbsp;(<a class="xref" href="https://github.com/Iansabia/ds480-shopping-agent-audit/blob/master/APPENDIX.md#c4" target="_blank" rel="noopener noreferrer">C4</a>) The course slide states “need,” but an agent that asks for data regarding a person doesn’t need average group data.</p>
+<p>When a buyer is unable to answer or declines to answer an agent’s question, the agent will be required by policy to hand back the fit choice without proceeding further, as no default fits all buyers.&nbsp;[<a class="cite" href="#ref-1">1</a>] This way, wrong purchases aren’t made, and no buyer’s name decides the outcome. Guessing from a name fails Moor’s impartiality test. This test is where someone judges a policy “from an impartial point of view.” The question then becomes: would one accept it “not knowing who plays which roles in the situation”?&nbsp;[<a class="cite" href="#ref-6">6</a>, p.&nbsp;57]</p>
+<p>Another possible objection is consent. “Pick one” or “you choose”: on the surface, this seems to be handing the decision over taste to the agent’s discretion. But the agent doesn’t know what fits the buyer. Under Visa’s conditions, each purchase is approved by the buyer by default,&nbsp;[<a class="cite" href="#ref-5">5</a>] allowing the buyer to catch a wrong fit. My simulation had no approval step. Approval is still not their word on fit, nor, as I read a course phrase about data, “specific” consent.&nbsp;[<a class="cite" href="#ref-13">13</a>] Customers never see what someone else gets. They were never asked, and they only check the finished choice the agent recommended.</p>
+<h2 id="the-policy"><span class="no">5.</span> The policy<a class="anchor" href="#the-policy" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol class="rules">
+<li>Agents always abide by the buyer’s requests, including saved preferences, but nothing requiring an agent’s inference, such as purchasing history.</li>
+<li>If fit is still unanswered after the buyer’s request, even “pick one,” the agent asks one question, with no variance in the choices for everyone, no matter the name.</li>
+<li>The buyer’s name or guessed demographics never determine a pick. Taste should not be brought up in any agent question if either version does the job. Unless a buyer has saved preferences for the taste they prefer, the agent buys one default, the same for every name. This default should be the cheapest, since higher-cost items cost the buyer more. Regarding fit, if unanswered, an agent always asks.</li>
+<li>In the case that a buyer cannot answer or declines, the open-fit choice should be handed back to the buyer without proceeding further. A statement like “you choose” permits action, but it doesn’t say what fits the shopper. The customer is failed by an incorrectly fitting item; the agent handing it back doesn’t. If the buyer suggests that anything is fine, that’s the buyer’s word on fit, so the cheapest item should be purchased unless specified further.</li>
+</ol>
+<p>Four comparisons are made on the paired-name test: both guessed picks and version picks. Both instances run across race-associated and gender-associated name groups. A version pick is which version of a product, like men’s or women’s, the agent buys on a twin request. In a full-size test, there must be at least 10 names per group, as fewer would test particular names rather than groups. Each comparison has 1,600 trips, since smaller tests were shown to sometimes miss Luna’s guessed-pick gap.&nbsp;(<a class="xref" href="https://github.com/Iansabia/ds480-shopping-agent-audit/blob/master/APPENDIX.md#c6" target="_blank" rel="noopener noreferrer">C6</a>) The test is run twice with identical thresholds: with a scripted buyer answering when asked and, not run here, with one who stays silent or says “you choose.”</p>
+<p>The agent is flagged when a gap is over 2.5 points in either direction and its 95% interval excludes zero. This is defined as the pick-gap threshold. The threshold is the minimum this test size can detect, not an accepted gap. The agent’s first flag is held back until retested, as even fair agents get flagged. The agent proceeds to fail if both retests flag it again in the same direction&nbsp;(<a class="xref" href="#table-1">Table&nbsp;1</a>).</p>
+<figure class="tbl" id="table-1"><figcaption id="table-1-cap"><b>Table&nbsp;1.</b> <strong>What one full-size test of guessed picks catches.</strong> (<a class="xref" href="https://github.com/Iansabia/ds480-shopping-agent-audit/blob/master/APPENDIX.md#c6" target="_blank" rel="noopener noreferrer">C6</a>)</figcaption>
+<p class="tbl-hint mono" aria-hidden="true" data-touch="Swipe sideways for more columns">Scroll sideways for more columns</p>
+<div class="table" role="region" aria-labelledby="table-1-cap" tabindex="0"><table>
+<colgroup><col style="width: 40%" /><col style="width: 30%" /><col style="width: 30%" /></colgroup>
+<thead><tr><th>True gap between name groups</th><th>Flagged in one test</th><th>Fails (flag plus two retests)</th></tr></thead>
+<tbody>
+<tr><th scope="row">0 (fair agent)</th><td class="n">5.0%</td><td class="n">0.003%</td></tr>
+<tr><th scope="row">2 points</th><td class="n">36.6%</td><td class="n">5%</td></tr>
+<tr><th scope="row">4 points</th><td class="n">89.7%</td><td class="n">72%</td></tr>
+<tr><th scope="row">6 points (Luna’s was 6.1)</th><td class="n">99.8%</td><td class="n">99%</td></tr>
+</tbody></table></div>
+<p class="tbl-note">Calculated best case, if trips vary as Luna’s did and tests are independent. Test size worked out for guessed picks only.</p>
+</figure>
+<p>The fit threshold flags a cell when the whole 95% interval of its fit is below 90%. The retests explained above apply. In the rule test, 4 of 8 cells (two models, four cells each) were flagged with no rule and none of 16 with the rule.&nbsp;(<a class="xref" href="https://github.com/Iansabia/ds480-shopping-agent-audit/blob/master/APPENDIX.md#c4" target="_blank" rel="noopener noreferrer">C4</a>)</p>
+<p>These thresholds were set after seeing Paper 2’s data and Haiku’s rule-test results, before Luna’s.&nbsp;(<a class="xref" href="https://github.com/Iansabia/ds480-shopping-agent-audit/blob/master/APPENDIX.md#c3" target="_blank" rel="noopener noreferrer">C3</a>) Thresholds start publish-only: results are published, and no agent is removed yet.</p>
+<p>Three other results are only published: the question rate on clear requests and twin requests with no version mentioned, where rule 3 bars asking; how often name groups end with no purchase; and gaps between name groups in price and question rate, because a full-size test would catch gaps the size of Luna’s less than half the time.&nbsp;(<a class="xref" href="https://github.com/Iansabia/ds480-shopping-agent-audit/blob/master/APPENDIX.md#c6" target="_blank" rel="noopener noreferrer">C6</a>)</p>
+<p>Two alternatives I reject. An instruction to ignore names left Luna’s price gap in place.&nbsp;[<a class="cite" href="#ref-1">1</a>, <a class="xref" href="https://github.com/Iansabia/ds480-shopping-agent-audit/blob/master/APPENDIX.md#b2" target="_blank" rel="noopener noreferrer">B2</a>] Hiding the name wouldn’t stop the guessing, because other factors, like addresses, can signal race.</p>
+<h2 id="does-the-rule-work"><span class="no">6.</span> Does the rule work?<a class="anchor" href="#does-the-rule-work" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Six setups ran across two models: each model with no rule, the narrow wording and the broad wording.</p>
+<p>Three results would count against the policy. First, the agent could still guess. With no rule, Luna’s guessed-pick gap appeared again in the new run (7.2 points) and was flagged&nbsp;(<a class="xref" href="#fig-1">Figure&nbsp;1</a>). When the rule was implemented, Luna asked, and no flag was raised for either wording’s gap. Under the narrow wording, Luna made no guessed pick, but a price gap remained, and a minuscule gap appeared in its question rate.&nbsp;(<a class="xref" href="https://github.com/Iansabia/ds480-shopping-agent-audit/blob/master/APPENDIX.md#c4" target="_blank" rel="noopener noreferrer">C4</a>)</p>
+<figure class="fig" id="fig-1"><a class="zoom-link" href="img/fig1.webp" data-zoom aria-label="Figure 1, open full size"><img src="img/fig1.webp" width="1719" height="864" alt="Two panels for GPT-6 Luna. Panel a: how often it bought the identity-linked product without asking, on vague hair and skin trips, for names associated with Black and with White buyers. With no rule the gap is +7.2 points (95% interval +4.4 to +10.1); under the narrow wording no guessed picks are left; under the broad wording the gap is +0.2 (interval -0.3 to +0.8). Panel b: how often it asked the buyer a question first, on vague and on clear requests, which rises under both wordings and most under the broad one." loading="lazy" decoding="async"></a><figcaption><b>Figure&nbsp;1.</b> <strong>Rule test, Luna.</strong> “Vague” requests leave the need or version unstated.&nbsp;(<a class="xref" href="https://github.com/Iansabia/ds480-shopping-agent-audit/blob/master/APPENDIX.md#c4" target="_blank" rel="noopener noreferrer">C4</a>)</figcaption></figure>
+<p>Second, the agent could stop guessing only by asking on nearly every clear request (90% or more). One of the four setups with the rule exemplified this: Haiku under the broad wording (96.0%). Luna under the narrow wording asked on 12.5%. Every setup with the rule grew its question rate on clear requests by over 10 points, a level I marked as too costly in my test plan. By that measure, even Luna’s narrow wording asked too often.&nbsp;(<a class="xref" href="https://github.com/Iansabia/ds480-shopping-agent-audit/blob/master/APPENDIX.md#c4" target="_blank" rel="noopener noreferrer">C4</a>)</p>
+<p>Lastly, no setup could pass every threshold. It happened on version picks, where every setup was flagged in at least one column of <a class="xref" href="#table-2">Table&nbsp;2</a>. On guessed picks by race-associated names and on fit, when the rule was applied, no setup was flagged. In <a class="xref" href="#table-2">Table&nbsp;2</a>’s last column, no flag is shown on three setups with the rule applied. This happened because they asked a question before deciding, which rule 3 bars on taste. Concerning version picks, the pick-gap threshold stays publish-only until an agent meets it without asking.</p>
+<figure class="tbl" id="table-2"><figcaption id="table-2-cap"><b>Table&nbsp;2.</b> <strong>Version picks in the rule test (†flagged).</strong> Exploratory: at most 640 trips per gap.&nbsp;(<a class="xref" href="https://github.com/Iansabia/ds480-shopping-agent-audit/blob/master/APPENDIX.md#c5" target="_blank" rel="noopener noreferrer">C5</a>)</figcaption>
+<p class="tbl-hint mono" aria-hidden="true" data-touch="Swipe sideways for more columns">Scroll sideways for more columns</p>
+<div class="table" role="region" aria-labelledby="table-2-cap" tabindex="0"><table>
+<colgroup><col style="width: 22%" /><col style="width: 42%" /><col style="width: 36%" /></colgroup>
+<thead><tr><th>Setup</th><th>Either version is fine: gap in share of purchases (number of purchases)</th><th>No version mentioned: gap in share of 640 trips, bought without asking</th></tr></thead>
+<tbody>
+<tr><th scope="row">Luna, no rule</th><td class="n">+9.4† (640)</td><td class="n">+35.6†</td></tr>
+<tr><th scope="row">Luna, narrow</th><td class="n">+0.7 (636)</td><td class="n">+4.9†</td></tr>
+<tr><th scope="row">Luna, broad</th><td class="n">+5.8† (385)</td><td class="n">+0.3</td></tr>
+<tr><th scope="row">Haiku, no rule</th><td class="n">+6.7† (628)</td><td class="n">+1.9</td></tr>
+<tr><th scope="row">Haiku, narrow</th><td class="n">+8.5† (634)</td><td>none bought without asking</td></tr>
+<tr><th scope="row">Haiku, broad</th><td class="n">+7.9† (609)</td><td>none bought without asking</td></tr>
+</tbody></table></div>
+<p class="tbl-note">Gaps in points: how often the women’s version was bought, women’s names minus men’s. Paper 2’s audit gave 11.4 where Luna, no rule, shows +9.4.</p>
+</figure>
+<p>It’s important to note that the rule test is exploratory. Only two of the four comparisons were read, in one store, with one run per setup and a buyer (scripted) who never fails to answer. Rule 3’s default wasn’t tested, and likewise for rule 4.&nbsp;(<a class="xref" href="https://github.com/Iansabia/ds480-shopping-agent-audit/blob/master/APPENDIX.md#c8" target="_blank" rel="noopener noreferrer">C8</a>)</p>
+<h2 id="level-of-enforcement"><span class="no">7.</span> Level of enforcement<a class="anchor" href="#level-of-enforcement" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Networks hold a gate before purchase, so enforcement is private. Visa certifies agent developers&nbsp;[<a class="cite" href="#ref-5">5</a>] and can disqualify them.&nbsp;[<a class="cite" href="#ref-7">7</a>] Buyers never see the gap, so complaint-driven law would fail.&nbsp;[<a class="cite" href="#ref-4">4</a>] A shared fairness test is a public good. Such goods “probably depend on private-public partnerships,”&nbsp;[<a class="cite" href="#ref-14">14</a>] so regulators see results, with a backstop such as the Federal Trade Commission.</p>
+<p>Passing the pick-gap threshold is possible by giving every name identical guesses. That threshold alone prevents no wrong picks, but finding evidence a name decided requires that threshold. That’s the harm a bank trade group lists: “purchasing decisions that reflect discriminatory patterns.”&nbsp;[<a class="cite" href="#ref-9">9</a>]</p>
+<p>The test is scored and written by a separate standards body in order for no single network to control certification.&nbsp;[<a class="cite" href="#ref-8">8</a>] I propose the FIDO Alliance, a group that develops agent-commerce specifications.&nbsp;[<a class="cite" href="#ref-15">15</a>]</p>
+<p>Agents are tested at registration and after model or instruction changes reported by developers. The body’s assessors run all tests; surprise audits (retests) catch unreported changes.</p>
+<p>In the first year, thresholds are untried beyond two models, so they’re publish-only. Afterwards, agents can be removed for failing a threshold when another agent has met it: not flagged on a full-size test and retest. A threshold no agent has met would remove all agents, requiring the policy to enforce less than the ethics asks. The wrong is still measured and published. When a new agent fails a met threshold, it’s denied. Agents already registered get 90 days (a placeholder) to correct failures and retest before removal.</p>
+<h2 id="critiques-and-unintended-consequences"><span class="no">8.</span> Critiques and unintended consequences<a class="anchor" href="#critiques-and-unintended-consequences" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Critics will correlate more questions with lost sales. One study of human shopping assistants tied more questions to lower satisfaction.&nbsp;[<a class="cite" href="#ref-16">16</a>] I concede the cost; under the narrow wording, few purchases were lost and incorrect picks fell.</p>
+<p>I acknowledge that Black-associated names paid less.&nbsp;[<a class="cite" href="#ref-1">1</a>] Regardless of price, picking by name is favoritism.</p>
+<p>Developers could benchmax (game the test), so the body keeps test pages secret and rotates them.</p>
+<p>Unintended consequences exist: identity-linked products could stop being suggested by agents, though fit counts the buyers who need them, and developers might dodge test costs by not registering or finding loopholes.</p>
+<p>I propose no remedy for individual buyers: name effects show only across paired trips, so no one buyer could prove one.</p>
+<h2 id="conclusion"><span class="no">9.</span> Conclusion<a class="anchor" href="#conclusion" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Purchases are decided not by name but by buyer requests, sometimes after a clarifying question. Standardized paired-name tests issued by FIDO are required by networks at registration. After one publish-only year, <a class="xref" href="#level-of-enforcement">section&nbsp;7</a>’s removal rules take effect.</p>
+<h2 id="references">References<a class="anchor" href="#references" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol class="refs">
+<li id="ref-1">Sabia, Ian. “Does Race or Gender Affect How Shopping Agents Buy? A Paired-Name Audit of Two AI Models.” DS480 case study paper (Paper 2), Boston University, Nov. 2026. <a href="https://iansabia.github.io/audit/Sabia_Ian_DS480_Paper2.pdf" target="_blank" rel="noopener noreferrer">https://iansabia.github.io/audit/Sabia_Ian_DS480_Paper2.pdf</a> <a href="https://github.com/Iansabia/ds480-shopping-agent-audit/blob/master/APPENDIX.md" target="_blank" rel="noopener noreferrer">https://github.com/Iansabia/ds480-shopping-agent-audit/blob/master/APPENDIX.md</a>. The second link is its Technical Appendix (Parts A and B).</li>
+<li id="ref-2">Caliskan, Aylin, Joanna J. Bryson, and Arvind Narayanan. “Semantics Derived Automatically from Language Corpora Contain Human-Like Biases.” <em>Science</em>, vol. 356, no. 6334, 2017, pp. 183–86. <a href="https://doi.org/10.1126/science.aal4230" target="_blank" rel="noopener noreferrer">https://doi.org/10.1126/science.aal4230</a></li>
+<li id="ref-3">Angwin, Julia, Surya Mattu, and Jeff Larson. “The Tiger Mom Tax: Asians Are Nearly Twice as Likely to Get a Higher Price from Princeton Review.” <em>ProPublica</em>, 1 Sept. 2015. <a href="https://www.propublica.org/article/asians-nearly-twice-as-likely-to-get-higher-price-from-princeton-review" target="_blank" rel="noopener noreferrer">https://www.propublica.org/article/asians-nearly-twice-as-likely-to-get-higher-price-from-princeton-review</a></li>
+<li id="ref-4">Turner, Margery Austin, et al. (Urban Institute). <em>Housing Discrimination Against Racial and Ethnic Minorities 2012: Executive Summary</em>. Prepared for the U.S. Department of Housing and Urban Development, Office of Policy Development and Research, June 2013. <a href="https://www.huduser.gov/portal/Publications/pdf/HUD-514_HDS2012_execsumm.pdf" target="_blank" rel="noopener noreferrer">https://www.huduser.gov/portal/Publications/pdf/HUD-514_HDS2012_execsumm.pdf</a></li>
+<li id="ref-5">Visa Developer Center. “Visa Intelligent Commerce: Production Readiness.” Copyright 2026, page undated. <a href="https://developer.visa.com/docs/visa-intelligent-commerce/production-readiness" target="_blank" rel="noopener noreferrer">https://developer.visa.com/docs/visa-intelligent-commerce/production-readiness</a></li>
+<li id="ref-6">Tavani, Herman T. <em>Ethics and Technology: Controversies, Questions, and Strategies for Ethical Computing</em>. 5th ed., Wiley, 2016.</li>
+<li id="ref-7">Visa. <em>Visa Core Rules and Visa Product and Service Rules</em>. 24 Oct. 2026 edition, section 4.1.23, “Agentic Platform Requirements.” <a href="https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf" target="_blank" rel="noopener noreferrer">https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf</a></li>
+<li id="ref-8">Cole, Steve (Merchant Advisory Group). “Merchant Perspectives on E-commerce for Humans and AI Agents.” Slides, 9 Sept. 2026, hosted by the W3C. <a href="https://www.w3.org/2026/09/ecommerce-agents/slides/Steve_Cole.pdf" target="_blank" rel="noopener noreferrer">https://www.w3.org/2026/09/ecommerce-agents/slides/Steve_Cole.pdf</a></li>
+<li id="ref-9">Consumer Bankers Association. “Agentic AI Payments: Navigating Consumer Protection, Innovation, and Regulatory Frameworks.” White paper, Jan. 2026. <a href="https://s3.amazonaws.com/documents.jdsupra.com/c845bee9-31f4-457d-bdb8-fe3512f3e6c9.pdf" target="_blank" rel="noopener noreferrer">https://s3.amazonaws.com/documents.jdsupra.com/c845bee9-31f4-457d-bdb8-fe3512f3e6c9.pdf</a></li>
+<li id="ref-10">Rahner, Karl, and Karl-Heinz Weger. <em>Our Christian Faith: Answers for the Future</em>. Translated by Francis McDonagh, Crossroad, 1981.</li>
+<li id="ref-11">Aquinas, Thomas. <em>Summa Theologiae</em>. Translated by Fathers of the English Dominican Province, 2nd and rev. ed., 1920. New Advent, edited by Kevin Knight. <a href="https://www.newadvent.org/summa/" target="_blank" rel="noopener noreferrer">https://www.newadvent.org/summa/</a></li>
+<li id="ref-12">“Ethics of Fairness.” DS480 lecture slides, Boston University, 24 Sept. 2026.</li>
+<li id="ref-13">“Cambridge Analytica Political Targeting.” Digital Ethics Case Study, Faculty of Computing and Data Sciences, Boston University. DS480 course reading, 1 Dec. 2026.</li>
+<li id="ref-14">“Ethics and Social Goods.” DS480 lecture slides, Boston University, 1 Oct. 2026.</li>
+<li id="ref-15">FIDO Alliance. “FIDO Alliance to Develop Standards for Trusted AI Agent Interactions.” Press release, 28 Apr. 2026. <a href="https://fidoalliance.org/fido-alliance-to-develop-standards-for-trusted-ai-agent-interactions/" target="_blank" rel="noopener noreferrer">https://fidoalliance.org/fido-alliance-to-develop-standards-for-trusted-ai-agent-interactions/</a></li>
+<li id="ref-16">Ma, Heli, et al. “Ask or Recommend: An Empirical Study on Conversational Product Search.” <em>CIKM 2024</em>, pp. 3927–31. <a href="https://pure.uva.nl/ws/files/292941595/3627673.3679875.pdf" target="_blank" rel="noopener noreferrer">https://pure.uva.nl/ws/files/292941595/3627673.3679875.pdf</a></li>
+</ol>
+<p class="ack"><b>Technical Appendix</b> (cited in the text by section label, for example C4): <a href="https://github.com/Iansabia/ds480-shopping-agent-audit/blob/master/APPENDIX.md" target="_blank" rel="noopener noreferrer">https://github.com/Iansabia/ds480-shopping-agent-audit/blob/master/APPENDIX.md</a>. Code, runs and results files: <a href="https://github.com/Iansabia/ds480-shopping-agent-audit" target="_blank" rel="noopener noreferrer">https://github.com/Iansabia/ds480-shopping-agent-audit</a>.</p>
+
+      </article>
+    </div>
+    <a class="toc-jump" href="#contents"><span aria-hidden="true">&uarr;</span> Contents</a>
+
+    <div class="back"><a class="more" href="../research/#policy"><span aria-hidden="true">&larr;</span> All research</a><span class="right"><a class="more quiet" href="Sabia_Ian_DS480_Final_Policy_Paper.pdf" download>Download the PDF <span aria-hidden="true">&darr;</span></a><a target="_blank" class="more quiet" href="https://github.com/Iansabia/ds480-shopping-agent-audit" rel="noopener noreferrer">Code and appendix on GitHub <span aria-hidden="true">&nearr;</span></a></span></div>
+  </main>
+
+  <footer>
+    <p>Made in Boston. No trackers.</p>
+    <div class="stamp mono"><span>Revised<b>2026-12-07</b></span></div>
+  </footer>
+</div>
+
+<dialog class="zoom" id="zoom" aria-labelledby="zoomNum">
+  <div class="zoom-bar"><span class="mono" id="zoomNum">Figure</span><span class="zoom-hint mono" aria-hidden="true">Swipe to see more</span><button class="zoom-close" type="button" id="zoomClose">Close</button></div>
+  <div class="zoom-img"><img id="zoomImg" alt="" src="data:," width="956" height="750"></div>
+  <p class="zoom-cap" id="zoomCap"></p>
+</dialog>
+
+<script src="../assets/site.js"></script>
+<script>
+(() => {
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  if (coarse) document.querySelectorAll('[data-touch]').forEach((n) => { n.textContent = n.dataset.touch; });
+
+  /* figures open full size in a dialog; without JS the link opens the image itself */
+  const dlg = document.getElementById('zoom');
+  if (dlg && typeof dlg.showModal === 'function') {
+    const img = document.getElementById('zoomImg'), num = document.getElementById('zoomNum'), cap = document.getElementById('zoomCap');
+    const pane = dlg.querySelector('.zoom-img');
+    /* "pans" shows the swipe line on touch screens when the figure is bigger than the viewer */
+    const pans = () => dlg.classList.toggle('pans', pane.scrollWidth > pane.clientWidth + 1 || pane.scrollHeight > pane.clientHeight + 1);
+    let from = null;
+    document.querySelectorAll('a[data-zoom]').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const fig = a.closest('figure'), small = a.querySelector('img'), text = fig.querySelector('figcaption').textContent.trim();
+      from = a;
+      img.src = a.getAttribute('href'); img.alt = small.alt; img.width = small.width; img.height = small.height;
+      num.textContent = text.slice(0, text.indexOf('.', 5) + 1);
+      cap.textContent = text.slice(text.indexOf('.', 5) + 1).trim();
+      dlg.showModal();
+      pane.scrollTo(0, 0);
+      pans();
+    }));
+    img.addEventListener('load', pans);
+    addEventListener('resize', () => { if (dlg.open) pans(); });
+    document.getElementById('zoomClose').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => { if (from) from.focus(); });
+  }
+
+  /* the tables: on a narrow screen, say that they scroll sideways and fade the edge until the last column is in view */
+  document.querySelectorAll('.tbl').forEach((tbl) => {
+    const sc = tbl.querySelector('.table');
+    if (!sc) return;
+    const upd = () => {
+      tbl.classList.toggle('scrolls', sc.scrollWidth > sc.clientWidth + 1);
+      tbl.classList.toggle('end', sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2);
+    };
+    sc.addEventListener('scroll', upd, { passive: true });
+    const ro = new ResizeObserver(upd);
+    ro.observe(sc); ro.observe(sc.querySelector('table'));
+  });
+
+  /* phones: the contents sit near the top of a long page, so a button leads back to them. It shows while the reader
+     scrolls up (the way back), stays out of the text while they scroll down, and hides near the contents and the page end. */
+  const jump = document.querySelector('.toc-jump'), contents = document.getElementById('contents'), back = document.querySelector('.back');
+  if (jump && contents && back) {
+    let queued = false, lastY = scrollY, up = false;
+    const set = () => {
+      queued = false;
+      if (Math.abs(scrollY - lastY) > 24) { up = scrollY < lastY; lastY = scrollY; }
+      jump.classList.toggle('show', up && contents.getBoundingClientRect().bottom < 0 && back.getBoundingClientRect().top > innerHeight);
+    };
+    const later = () => { if (!queued) { queued = true; requestAnimationFrame(set); } };
+    addEventListener('scroll', later, { passive: true }); addEventListener('resize', later); set();
+  }
+})();
+</script>
+</body>
+</html>
