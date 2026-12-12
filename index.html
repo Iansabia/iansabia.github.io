@@ -168,6 +168,27 @@
   .card.wide p.stat{font-size:14px}
   .card.wide h3{font-size:clamp(32px,3.6vw,52px);line-height:1.02;letter-spacing:-.03em}
   .card.wide p{font-size:clamp(16px,1.3vw,18px);max-width:36ch}
+  /* the Awards link made the bar wider: between the phone menu (980px) and 1180px, "Replay intro" keeps just its icon */
+  @media (min-width:981px) and (max-width:1180px){.replay span{display:none}.replay{padding:0 11px}}
+  /* awards: the talk on the left, the words on the right, the two slides underneath */
+  .award{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,2.4vw,32px);padding:clamp(18px,2.4vw,32px);border-radius:var(--r-card);background:var(--tile)}
+  .award-media{display:flex;flex-direction:column;gap:10px}
+  .award-media video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r-inner);background:var(--frame);box-shadow:inset 0 0 0 1px var(--rule)}
+  .award-txt{display:flex;flex-direction:column;gap:12px;align-self:center}
+  .award-txt h3{font-size:clamp(26px,2.6vw,38px);line-height:1.04;letter-spacing:-.03em;font-weight:500}
+  .award-txt p{color:var(--body);font-size:16px;line-height:1.45}
+  .award-txt p.lbl{font-size:11px;line-height:1.3}
+  .award-txt p b.num{color:var(--acc);font-weight:500}
+  .award-txt .stat{font-size:13px;word-spacing:.14em}
+  .award-txt .stat b{font-family:var(--mono);font-weight:500;color:var(--acc)}
+  .award-badge{display:inline-flex;align-items:center;gap:8px}
+  .award-badge i{width:7px;height:7px;border-radius:50%;background:var(--ball)}
+  .award-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .award-slides{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .award-slides a{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--body)}
+  .award-slides img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r-inner);box-shadow:inset 0 0 0 1px var(--rule),0 1px 0 var(--rule);transition:transform .35s var(--ease)}
+  @media (hover:hover){.award-slides a:hover img{transform:translateY(-2px)}}
+  @media (max-width:860px){.award{grid-template-columns:minmax(0,1fr)}.award-slides{grid-template-columns:minmax(0,1fr)}}
   .see-all{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:24px}
   .pill svg{width:14px;height:14px;transition:transform .35s var(--ease)}
   @media (hover:hover){.pill:hover svg{transform:translateX(3px)}}
@@ -299,6 +320,7 @@
     <nav aria-label="Main">
       <span class="links">
         <a href="#currently">Currently</a>
+        <a href="#awards">Awards</a>
         <a href="work/">Work</a>
       </span>
       <a class="demos-pill" href="projects/"><svg viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0v13l11-6.5z"/></svg>Projects</a>
@@ -314,12 +336,13 @@
     </nav>
     <div class="menu" id="menu">
       <a href="#currently">Currently <span class="mono">01</span></a>
-      <a href="work/">Work <span class="mono">02</span></a>
-      <a href="projects/">Projects <span class="mono">03</span></a>
-      <a href="research/">Research <span class="mono">04</span></a>
-      <a href="#milan">Milan <span class="mono">05</span></a>
-      <a href="#off">Off the clock <span class="mono">06</span></a>
-      <a href="#contact">Contact <span class="mono">07</span></a>
+      <a href="#awards">Awards <span class="mono">02</span></a>
+      <a href="work/">Work <span class="mono">03</span></a>
+      <a href="projects/">Projects <span class="mono">04</span></a>
+      <a href="research/">Research <span class="mono">05</span></a>
+      <a href="#milan">Milan <span class="mono">06</span></a>
+      <a href="#off">Off the clock <span class="mono">07</span></a>
+      <a href="#contact">Contact <span class="mono">08</span></a>
       <a class="menu-replay" href="room/" data-demo="off" id="replayIntroMenu">Replay intro <svg class="ri" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.3 4.2A4.2 4.2 0 1 1 1.9 7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M1.2 1.4v3.3h3.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </header>
@@ -389,8 +412,35 @@
     </div>
   </section>
 
+  <section class="block" id="awards">
+    <div class="shead reveal"><div><span class="lbl acc">02 / Awards</span><h2>Awards</h2></div><p class="sub long">Picked by outside judges. Here is the talk and the slides that went with it.</p></div>
+    <article class="award reveal" aria-label="NVIDIA Innovation Award">
+      <div class="award-media">
+        <video src="awards/media/vote-on-the-action-first.mp4" poster="awards/media/poster.jpg" width="1920" height="1080" controls playsinline preload="none" aria-label="One-minute award talk: Vote on the action first"></video>
+        <span class="lbl award-cap">Award talk &middot; 1 min</span>
+      </div>
+      <div class="award-txt">
+        <div class="card-top"><span class="lbl acc award-badge"><i aria-hidden="true"></i>Innovation Award</span><span class="lbl">Dec 2026</span></div>
+        <h3>NVIDIA Physical AI AV Reasoning Challenge</h3>
+        <p class="lbl">Announced at the NeurIPS 2026 workshop &middot; Track 1</p>
+        <p>NVIDIA's judges picked my method, <em>vote on the action first</em>, as the most innovative among the finalists. A self-driving model writes 144 candidate answers for each driving scene, and they vote on the driving action first. That vote alone added <b class="num">+0.023</b> on the hidden test set.</p>
+        <p class="stat"><b>DGX Spark</b> prize &middot; solo undergrad &middot; <b>$50</b> of compute</p>
+        <div class="award-links">
+          <a class="pill sm" href="awards/media/vote-on-the-action-first-slides.pdf" target="_blank" rel="noopener">Slides (PDF) <svg aria-hidden="true"><use href="#i-arr"/></svg></a>
+          <a class="pill sm ghost" href="https://huggingface.co/spaces/nvidia/PhysicalAI-AV-OOD-Reasoning-Challenge-2026#winners" target="_blank" rel="noopener noreferrer">NVIDIA's winners page <span aria-hidden="true">&nearr;</span></a>
+          <a class="pill sm ghost" href="https://github.com/Iansabia/vote-on-the-action-first" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">&nearr;</span></a>
+          <a class="pill sm ghost" href="work/#nvidia">How it works</a>
+        </div>
+      </div>
+      <div class="award-slides">
+        <a href="awards/media/vote-on-the-action-first-slides.pdf" target="_blank" rel="noopener" aria-label="Slide 1, Method, open the slides PDF"><img src="awards/media/slide-1.webp" alt="Slide 1: Method, vote on the action first" width="1600" height="900" loading="lazy"><span class="lbl">Slide 1 &middot; Method</span></a>
+        <a href="awards/media/vote-on-the-action-first-slides.pdf" target="_blank" rel="noopener" aria-label="Slide 2, Results, open the slides PDF"><img src="awards/media/slide-2.webp" alt="Slide 2: Results, what moved the score" width="1600" height="900" loading="lazy"><span class="lbl">Slide 2 &middot; Results</span></a>
+      </div>
+    </article>
+  </section>
+
   <section class="block" id="work">
-    <div class="shead reveal"><div><span class="lbl acc">02 / Work</span><h2>Work</h2></div><p class="sub long">Three things real people depend on. Each one has a small toy you can play with.</p></div>
+    <div class="shead reveal"><div><span class="lbl acc">03 / Work</span><h2>Work</h2></div><p class="sub long">Three things real people depend on. Each one has a small toy you can play with.</p></div>
     <div class="cards3 reveal">
       <a class="card" href="work/#medtronic">
         <span class="thumb"><img class="l" src="projects/img/race-light.webp" alt="" width="1120" height="700" loading="lazy"><img class="d" src="projects/img/race-dark.webp" alt="" width="1120" height="700" loading="lazy"></span>
@@ -424,7 +474,7 @@
   </section>
 
   <section class="block" id="projects">
-    <div class="shead reveal"><div><span class="lbl acc">03 / Projects</span><h2>Projects</h2></div><p class="sub long">Smaller things I built because I wanted them to exist. Each one has a demo you can try.</p></div>
+    <div class="shead reveal"><div><span class="lbl acc">04 / Projects</span><h2>Projects</h2></div><p class="sub long">Smaller things I built because I wanted them to exist. Each one has a demo you can try.</p></div>
     <div class="pgrid reveal">
       <a class="card side wide" href="projects/#swapchain">
         <span class="thumb"><img src="projects/img/film.webp" alt="" width="1120" height="700" loading="lazy"></span>
@@ -456,7 +506,7 @@
   </section>
 
   <section class="block" id="research">
-    <div class="shead reveal"><div><span class="lbl acc">04 / Research</span><h2>Research</h2></div><p class="sub long">Studies I ran and wrote up. Each one has a demo of the headline result and the full paper.</p></div>
+    <div class="shead reveal"><div><span class="lbl acc">05 / Research</span><h2>Research</h2></div><p class="sub long">Studies I ran and wrote up. Each one has a demo of the headline result and the full paper.</p></div>
     <div class="pgrid reveal">
       <a class="card side wide" href="research/#policy">
         <span class="thumb"><img class="l" src="projects/img/policy-light.webp" alt="" width="1120" height="700" loading="lazy"><img class="d" src="projects/img/policy-dark.webp" alt="" width="1120" height="700" loading="lazy"></span>
@@ -491,7 +541,7 @@
   </section>
 
   <section class="block" id="milan">
-    <div class="shead reveal"><div><span class="lbl acc">05 / Milan</span><h2>Where to next</h2></div><p class="sub long">Milan. I was selected for BU's exchange program at Bocconi for Spring 2027.</p></div>
+    <div class="shead reveal"><div><span class="lbl acc">06 / Milan</span><h2>Where to next</h2></div><p class="sub long">Milan. I was selected for BU's exchange program at Bocconi for Spring 2027.</p></div>
     <div class="duo reveal">
       <div class="frame night" aria-label="Countdown to Milan">
         <div class="frame-h"><span class="lbl">Departures</span><span class="lbl">Milan<b id="milanTime">--:--</b></span></div>
@@ -522,7 +572,7 @@
   </section>
 
   <section class="block" id="off">
-    <div class="shead reveal"><div><span class="lbl acc">06 / Off the clock</span><h2>Off the clock</h2></div></div>
+    <div class="shead reveal"><div><span class="lbl acc">07 / Off the clock</span><h2>Off the clock</h2></div></div>
     <div class="duo off reveal">
       <div class="aco-slot" id="acoSlot"></div>
       <div class="likes">
@@ -542,7 +592,7 @@
   </section>
 
   <section class="block" id="contact">
-    <div class="shead reveal"><div><span class="lbl acc">07 / Contact</span><h2>Say hello</h2></div><p class="sub long">I'm looking for a product management internship for Summer 2027, available from June 1. Always happy to talk about AI products, data, or golf.</p></div>
+    <div class="shead reveal"><div><span class="lbl acc">08 / Contact</span><h2>Say hello</h2></div><p class="sub long">I'm looking for a product management internship for Summer 2027, available from June 1. Always happy to talk about AI products, data, or golf.</p></div>
     <div class="rrows reveal">
       <a class="rrow crow" href="mailto:iansabia@bu.edu"><span class="lbl">Email</span><b>iansabia@bu.edu</b><span class="arrow-chip" aria-hidden="true"><svg><use href="#i-arr"/></svg></span></a>
       <a class="rrow crow" href="https://linkedin.com/in/iansabia" target="_blank" rel="noopener noreferrer"><span class="lbl">LinkedIn</span><b>/in/iansabia</b><span class="arrow-chip" aria-hidden="true"><svg><use href="#i-ext"/></svg></span></a>
@@ -585,7 +635,7 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
   /* a section that leaves the band clears its mark (the intro warps the page, so a section can pass through the band without any scroll) */
   const spy = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) mark(e.target.id); else if (marked === e.target.id) mark(''); }), { rootMargin: '-45% 0px -50% 0px' });
-  ['currently', 'work', 'projects', 'milan', 'off', 'contact'].forEach((id) => { const sec = document.getElementById(id); if (sec) spy.observe(sec); });
+  ['currently', 'awards', 'work', 'projects', 'milan', 'off', 'contact'].forEach((id) => { const sec = document.getElementById(id); if (sec) spy.observe(sec); });
 
   /* phones get "tap", everyone else gets "click" and "hover" */
   const coarse = matchMedia('(pointer: coarse)').matches;
